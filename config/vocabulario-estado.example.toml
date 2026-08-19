@@ -1,0 +1,48 @@
+# Estado do vocabulário — o histórico que orienta a triagem. NÃO é o vocabulário.
+#
+# Quem vale para a transcrição são `glossario.txt` e `correcoes.txt`. Este arquivo
+# registra o que já foi decidido, para que nada seja perguntado duas vezes. PERDER ESTE
+# ARQUIVO NÃO CUSTA O VOCABULÁRIO: glossário e correções continuam valendo: perde-se o
+# histórico de frequência, a procedência e a memória das recusas.
+#
+# Uma tabela por termo, sob `[termos."<grafia correta>"]`. As aspas importam: termos com
+# ponto ou espaço quebrariam a chave sem elas.
+#
+# CAMPOS
+#   ocorrencias           inteiro   Em quantas reuniões o termo apareceu
+#   reunioes              lista     Ids das sessões em que apareceu — a procedência
+#   promovido             booleano  Se já ocupa vaga no glossário de reconhecimento
+#   homografo_confirmado  booleano  Libera uma correção cuja forma errada é palavra comum
+#   recusado_em           data      Presente só em termos recusados
+#
+# EXEMPLO
+#
+#   [termos."FINEP"]
+#   ocorrencias = 3
+#   reunioes = ["20260101T090000-a1b2c3", "20260115T140000-d4e5f6"]
+#   promovido = true
+#
+#   [termos."SICRO"]
+#   ocorrencias = 1
+#   reunioes = ["20260101T090000-a1b2c3"]
+#   promovido = false
+#   homografo_confirmado = false   # "ciclo" é palavra comum: a correção não vale ainda
+#
+#   [termos."Bidibi"]
+#   recusado_em = 2026-01-20
+#
+# COMO DESFAZER UMA RECUSA
+# Apague a tabela inteira do termo recusado — a que tem `recusado_em`. Ele volta a ser
+# elegível e poderá ser proposto de novo na próxima análise. Foi para isto que este
+# arquivo é texto legível e não um banco de dados.
+#
+# COMO CONFIRMAR UM HOMÓGRAFO
+# Troque `homografo_confirmado = false` por `true`. A partir daí a correspondente em
+# `correcoes.txt` passa a valer. Pense antes: se a forma errada é palavra que você usa
+# em outros contextos, toda ocorrência legítima dela vai virar o termo técnico.
+#
+# UM TERMO PODE ESTAR RECUSADO E NO GLOSSÁRIO AO MESMO TEMPO
+# É o caso de quem escreveu à mão depois de ter recusado. O glossário vence: o termo
+# vale, e apenas não volta a ser proposto como candidato.
+
+[termos]

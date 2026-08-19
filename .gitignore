@@ -1,0 +1,85 @@
+# ==============================================================================
+#  Transcript.Live — o que nunca entra no repositório
+#
+#  As duas primeiras seções não são higiene: são requisito. Elas guardam o segredo
+#  do serviço de arquivamento, o conteúdo das suas reuniões e o vocabulário que
+#  você construiu a partir delas. Nada disso é código.
+# ==============================================================================
+
+# --- config/: excluir é o padrão, publicar é a exceção --------------------------
+# Fail-closed de propósito. `config/settings.toml` guarda o token; os três arquivos
+# de vocabulário guardam termos da sua casa, nomes próprios e o histórico de
+# decisões. E um `settings.local.toml` ou `settings.backup.toml` criado no futuro
+# fica excluído sem que ninguém precise lembrar de acrescentá-lo aqui.
+#
+# Só os modelos `*.example.*` são versionados — eles nascem vazios e documentados.
+config/*
+!config/*.example.*
+
+# --- data/: áudio, transcrições, logs e preferências ---------------------------
+# Inteiro. WAV e Opus das reuniões, transcrições, session.json, os logs dos três
+# processos e a posição da janela. Nada disso sai da máquina.
+#
+# Sem barra inicial de propósito: casa em qualquer profundidade, inclusive num
+# `data/` reapontado por TRANSCRIPT_LIVE_HOME.
+data/
+
+# Rede de segurança para log escrito fora de data/logs/ — o crash.log de
+# emergência, por exemplo, se a raiz não estiver acessível.
+*.log
+
+# --- Testes --------------------------------------------------------------------
+# Não publicados por decisão do autor.
+tests/
+
+# --- Ambiente ------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# --- Python --------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+*.manifest
+*.spec
+
+# --- Ferramentas de qualidade e cobertura --------------------------------------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# --- Modelos e pesos -----------------------------------------------------------
+# Os modelos do faster-whisper vivem no cache do Hugging Face, fora do projeto.
+# Estes padrões existem para o caso de alguém apontar o cache para cá.
+models/
+*.bin
+*.onnx
+*.pt
+*.safetensors
+
+# --- Editores e sistema operacional --------------------------------------------
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak

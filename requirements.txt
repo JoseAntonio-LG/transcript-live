@@ -1,0 +1,39 @@
+# Transcript.Live — dependências de runtime.
+# Fixadas onde a versão importa: cada `==` abaixo tem um motivo no comentário.
+# Python 3.13.5: toda a árvore resolve em wheels binários, zero compilação (D-01).
+
+# --- Captura ------------------------------------------------------------------
+# soundcard é a única candidata que resolve o silêncio do loopback WASAPI: as
+# outras entregam zero frames quando nada está tocando (D-02).
+soundcard>=0.4.6
+PyAudioWPatch==0.2.12.8   # plano B; exige silence pump
+numpy>=2.5                # RMS, downmix, int16 — `audioop` não existe no 3.13
+pycaw==20251023           # troca de dispositivo + plataforma da reunião (D-06)
+comtypes>=1.4.16
+psutil                    # subir a árvore de processos: Teams e Chrome são multiprocesso
+
+# --- Áudio --------------------------------------------------------------------
+soundfile==0.14.0         # Opus para arquivamento; NUNCA Vorbis a 16 kHz (D-13)
+
+# --- Transcrição --------------------------------------------------------------
+faster-whisper==1.2.1
+ctranslate2==4.8.1
+onnxruntime==1.28.0       # dependência OBRIGATÓRIA do VAD Silero, não opcional (D-10)
+nvidia-ml-py              # reserva de VRAM (D-11)
+# nvidia-cublas-cu12 NÃO entra aqui: precisa de `pip install --no-deps`, senão vêm
+# ~186 MB de nvrtc inútil (D-12). Veja o README, § Instalação.
+
+# --- Interface ----------------------------------------------------------------
+pystray==0.19.5
+Pillow==12.3.0
+# windows-toasts FIXADO EXATAMENTE em 1.3.1: as classes ToastTextN foram removidas
+# no 1.x em favor de Toast(text_fields=[...]) — a API muda entre versões (D-16).
+windows-toasts==1.3.1
+
+# --- Notion -------------------------------------------------------------------
+notion-client==3.1.0      # instanciar com notion_version="2026-03-11" explícito (D-18)
+
+# --- Testes (opcional) --------------------------------------------------------
+# A suíte automatizada não faz parte deste repositório; a dependência fica para
+# quem quiser escrever testes contra o pacote.
+pytest

@@ -1,0 +1,38 @@
+[project]
+name = "transcript-live"
+version = "0.1.0"
+description = "Gravador e transcritor de reuniões em duas trilhas, local-first e sem custo por minuto"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+# As dependências de runtime vivem em requirements.txt, que é a fonte única das
+# versões. Duplicá-las aqui só criaria deriva entre os dois arquivos.
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# O pacote NÃO é instalado no ambiente: o layout é src/ sem instalação editável, de
+# propósito — não há nada a reinstalar depois de editar um arquivo. `run.py` é o ponto
+# de entrada e resolve o caminho de import sozinho; para `-m transcript_live`, ponha
+# `src` no PYTHONPATH.
+#
+# A configuração do pytest fica aqui porque é onde ela mora em projeto Python, e vale
+# para quem escrever testes: `pythonpath` é o que faz `import transcript_live`
+# funcionar sem instalação. A suíte automatizada não faz parte deste repositório.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = [
+    # O aviso de descontinuidade da soundcard é sinal de glitch de captura e é contado
+    # em `discontinuity_count`. Nunca transformar em erro nem silenciar globalmente.
+    "default",
+]
+markers = [
+    "hardware: exige dispositivos de áudio reais da máquina",
+    "notion: exige token do Notion configurado",
+]

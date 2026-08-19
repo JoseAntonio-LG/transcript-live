@@ -1,0 +1,71 @@
+# Transcript.Live — modelo de configuração.
+#
+# Copie para `config/settings.toml` e preencha o que estiver vazio. O arquivo real
+# está no .gitignore porque guarda o segredo do Notion (FR-051).
+#
+# Todos os valores abaixo são os padrões: uma chave ausente no seu settings.toml
+# assume o valor mostrado aqui. As chaves do Notion são as únicas obrigatórias — e
+# apenas para arquivar. Gravar e transcrever funcionam sem elas.
+
+# --- Limites de segurança da gravação ----------------------------------------
+limite_duracao_horas = 3     # encerra sozinho ao atingir 3 h de ÁUDIO GRAVADO (FR-009)
+limite_pausa_minutos = 30    # finaliza sessão esquecida em pausa (FR-010)
+minimo_sessao_segundos = 30  # abaixo disso a sessão é descartada, sem página (FR-012)
+
+# --- Retenção -----------------------------------------------------------------
+retencao_audio_dias = 30     # áudio expira; a transcrição local sobrevive (FR-045, FR-047)
+
+# --- Transcrição --------------------------------------------------------------
+retentativas_transcricao = 3
+
+# Atenção ao identificador: o turbo vem de `mobiuslabsgmbh/`, NÃO de `Systran/`.
+# A string importa — errar aqui baixa 1,5 GB do repositório errado (R-06, D-07).
+modelo_principal = "mobiuslabsgmbh/faster-whisper-large-v3-turbo"
+
+# Degrau intermediário da escada de VRAM (D-11). Já está no cache local e não deve
+# ser apagado: se a placa apertar no meio de uma reunião, é para ele que o sistema
+# cai — baixá-lo naquele instante seria o pior momento possível.
+modelo_degradado = "Systran/faster-whisper-small"
+
+# Pico medido do turbo (2290 MiB) + margem. Numa placa de 4096 MiB o desktop já
+# ocupa 950–1700 MiB; estourar pode derrubar o vídeo da chamada (D-11). Ajuste ao
+# tamanho da sua placa: menos reserva significa mais disponibilidade e resultado
+# pior, e não é recomendado sem medir.
+reserva_vram_mib = 2600
+
+# Passe provisório ao vivo. Desligado (FR-021), todo o processamento vai para depois
+# do encerramento e NÃO existe versão provisória — é a condicional de SC-002.
+transcricao_ao_vivo = true
+
+# --- Atalhos globais ----------------------------------------------------------
+# Configuráveis por decisão: nenhuma escolha estática é garantida. Não existe API
+# para descobrir quem detém um atalho, e ladrões que usam hook são invisíveis a
+# qualquer sondagem (D-14). Se um atalho não registrar, o sistema segue funcionando
+# pela bandeja e avisa no tooltip.
+#
+# Formato: modificadores + tecla separados por `+`.
+#   Modificadores aceitos: Ctrl, Alt, Shift, Win
+#   Teclas: A-Z, 0-9, F1-F12, e nomes como Space, Enter, Esc, Insert, Delete,
+#           Home, End, PageUp, PageDown, Up, Down, Left, Right, Pause
+#
+# Duas famílias a evitar, por experiência: a fileira F1–F12, que utilitários de
+# fabricante costumam reservar para mídia, e Ctrl+Alt sozinha, que colide com o
+# AltGr em teclados ABNT2 e latino-americanos.
+atalho_pausar = "Ctrl+Alt+Shift+X"
+atalho_encerrar = "Ctrl+Alt+Shift+Z"
+
+# --- Notion -------------------------------------------------------------------
+# SEGREDO. Nunca aparece em log, em toast ou em payload enviado ao Notion (FR-051).
+# Token de integração interna, com as três capabilities: Read + Insert + Update content.
+notion_token = ""
+
+# Página onde a base de reuniões será criada, dentro da sua área de ACESSO
+# EXCLUSIVO (constituição § III). Depois de criar a integração, abra essa página no
+# Notion → menu ··· → "Add connections" → selecione a integração. Sem isso a API
+# responde 404, não 403 — ela não vaza a existência do recurso (D-18).
+notion_parent_page_id = ""
+
+# PREENCHIDO PELO SISTEMA na primeira execução do arquivamento (FR-060). Deixe
+# vazio. Guarda-se o `data_source_id`, não o `database_id` — é ele que cria páginas
+# e faz queries desde a versão 2025-09-03 da API (D-18).
+notion_data_source_id = ""

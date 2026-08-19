@@ -1,0 +1,49 @@
+# Lista de correções — o que a transcrição escreveu ERRADO => como deveria estar.
+# Um par por linha. Linhas em branco e linhas começando por `#` são ignoradas.
+# Espaços em volta do `=>` são ignorados.
+#
+#   FNEP => FINEP
+#   SINAP => SINAPI
+#   Sra. Cava => Sorocaba   (duas palavras comuns => um nome próprio)
+#
+# COMO ISTO É USADO
+# As substituições são aplicadas na MONTAGEM da transcrição, antes de o arquivo ser
+# escrito — nunca como reescrita de um arquivo já entregue. O cabeçalho da transcrição
+# declara quantas substituições ocorreram, para que o arquivo nunca se apresente como
+# saída crua do modelo quando não é.
+#
+# POR QUE ISTO EXISTE, SE JÁ HÁ O GLOSSÁRIO
+# O glossário (`glossario.txt`) alimenta o reconhecimento e tem teto de 223 tokens
+# (~800 caracteres) imposto pelo MODELO, não por nós: o excesso é descartado em
+# silêncio. Esta lista não tem teto prático e é onde cabem as centenas de termos. Todo
+# termo aprovado na colheita entra aqui; só sobe ao glossário quem aparecer em duas ou
+# mais reuniões.
+#
+# O CASAMENTO É LITERAL, E ISSO É DE PROPÓSITO
+# Sensível a acento e a caixa, delimitado por fronteira de palavra. Sem semelhança
+# aproximada, sem normalização.
+#
+#   - `SINAP => SINAPI` NÃO transforma "SINAPI" em "SINAPII" (a fronteira protege).
+#   - "FNEP" no meio de outra palavra não é substituído.
+#   - A capitalização é preservada quando a forma errada casa em início de frase.
+#
+# HOMÓGRAFOS: O RISCO QUE JUSTIFICA O RIGOR
+# Uma transcrição pode produzir "ciclo" no lugar de "SICRO" — e "ciclo" é palavra
+# corrente em português. Uma regra frouxa destruiria toda ocorrência legítima dela.
+# A fronteira de palavra evita substituir DENTRO de outra palavra, mas NÃO protege
+# contra homógrafos.
+#
+# Por isso, quando a forma errada é palavra de uso comum, a entrada fica aqui INERTE
+# até ser confirmada em `vocabulario-estado.toml`:
+#
+#   [termos."SICRO"]
+#   homografo_confirmado = true
+#
+# A colheita relata essas entradas como pendentes de confirmação. Até lá, a linha
+# existe no arquivo e não faz nada.
+#
+# ESTE ARQUIVO É SEU
+# Apagar uma linha desfaz a correção. O sistema acrescenta ao fim; nunca reescreve nem
+# reordena o que você escreveu. Se este arquivo e o estado divergirem, este vence.
+#
+# Escreva os pares abaixo:

@@ -1,0 +1,34 @@
+# Glossário do usuário — termos recorrentes que a transcrição deve grafar direito
+# (FR-018). Um termo por linha. Linhas em branco e linhas começando com `#` são
+# ignoradas.
+#
+# COMO ISTO É USADO
+# Estes termos alimentam o parâmetro `hotwords` do faster-whisper, reinjetado em
+# todas as janelas de 30 s. Não é `initial_prompt`, que só afeta os primeiros 30 s
+# de áudio e é praticamente inerte numa reunião (D-08).
+#
+# ORÇAMENTO — leia antes de encher a lista
+# O limite real é 223 tokens (≈800 caracteres, ≈90–100 termos) e o excesso é
+# truncado EM SILÊNCIO: nada avisa que os últimos termos foram descartados. Por
+# isso o carregador registra um aviso no log quando a lista passa do orçamento.
+#
+#   Recomendado:  30–60 termos  (~800 caracteres)
+#   Com o passe ao vivo ligado: ~500 caracteres (≈150 tokens, 30–45 termos),
+#   porque ali `hotwords` divide o mesmo orçamento com o contexto de cauda do
+#   pedaço anterior, e cada um é truncado sozinho.
+#
+# ENVIESAR TEM CUSTO (medido, não teórico)
+# Com glossário: tempo +29%, texto +16%, e um termo que já funcionava pode
+# REGREDIR — `term sheet` caiu de 8 acertos para 6. Mais termos não é melhor.
+# Prefira o que a transcrição erra de verdade: nomes de pessoas, clientes,
+# produtos e jargão que não aparece em texto comum.
+#
+# O QUE ISTO NÃO RESOLVE
+# Alguns termos não melhoram nem listados (`webhook` mediu 0 acertos com e sem).
+# Esses ficam para a lista de correções (`correcoes.txt`), que é determinística.
+#
+# Exemplos do formato (descomente e troque pelos seus):
+# Nome Da Sua Empresa
+# NomeDoProdutoInterno
+# term sheet
+# kickoff

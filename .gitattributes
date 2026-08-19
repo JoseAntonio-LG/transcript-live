@@ -1,0 +1,17 @@
+# Fim de linha normalizado no repositório: LF sempre.
+#
+# Não é preferência de estilo. O projeto escreve `transcript.md` com `\n` explícito
+# porque o arquivo vai para o Notion e para ferramentas de texto, onde CRLF só polui
+# o diff — e um repositório que gravasse CRLF faria o código-fonte contradizer o que
+# o próprio código faz.
+* text=auto eol=lf
+
+# Scripts do PowerShell são a exceção: o Windows os espera com CRLF.
+*.ps1 text eol=crlf
+
+# Binários, para o Git não tentar normalizar nem diferenciar.
+*.png binary
+*.ico binary
+*.wav binary
+*.opus binary
+*.lnk binary
